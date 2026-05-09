@@ -13,7 +13,7 @@ db.init_db()
 
 # ── Page config ──────────────────────────────────────────────────────────────
 st.set_page_config(
-    page_title="Nexus Oracle-MMS",
+    page_title="Fabrica Hakim",
     page_icon="⚙️",
     layout="wide",
     initial_sidebar_state="expanded",
@@ -214,7 +214,7 @@ def run_gemini(api_key: str, input_dict: dict, prompt_type: str, manual_text: st
     manual_ctx = f"\nTECHNICAL MANUAL EXCERPT:\n{manual_text[:3000]}" if manual_text else ""
     
     system = (
-        "You are the Nexus Oracle-MMS Factory Controller. "
+        "You are the Fabrica Hakim Factory Controller. "
         "Diagnose the issue based on the input provided.\n"
         "CRITICAL INSTRUCTION: Check the TRIBAL KNOWLEDGE FIRST. If a worker note applies, prioritize it over the generic manual.\n"
         f"{tk_text}\n"
@@ -247,7 +247,7 @@ def run_gemini(api_key: str, input_dict: dict, prompt_type: str, manual_text: st
 
 # ── Sidebar ───────────────────────────────────────────────────────────────────
 with st.sidebar:
-    st.markdown('<p class="nexus-title" style="font-size:1.8rem;">⚙ NEXUS<br>ORACLE-MMS</p>', unsafe_allow_html=True)
+    st.markdown('<p class="nexus-title" style="font-size:1.8rem;">⚙ FABRICA<br>HAKIM</p>', unsafe_allow_html=True)
     st.markdown("---")
     
     api_key = st.text_input("🔑 Gemini API Key", type="password", value=st.session_state.api_key)
@@ -269,7 +269,7 @@ with st.sidebar:
         st.success("Manual context loaded.")
 
 # ── Main Header ───────────────────────────────────────────────────────────────
-st.markdown('<h1 class="nexus-title" style="text-align:center;">⚙ NEXUS ORACLE-MMS</h1>', unsafe_allow_html=True)
+st.markdown('<h1 class="nexus-title" style="text-align:center;">⚙ FABRICA HAKIM</h1>', unsafe_allow_html=True)
 
 if st.session_state.lockdown_active:
     st.error("🚨 SAFETY LOCKDOWN ACTIVE 🚨 - Critical failure detected. All lines halted.")
